@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// model User {
+//   id        Int      @id @default(autoincrement())
+//   email     String   @unique
+//   password  String
+
+//   createdAt DateTime @default(now())
+
+//   // relacje
+//   reviews   Review[]
+// }
+
+model Restaurant {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String
+  city        String
+  postalCode  String
+  menuType    String
+  description String?
+  menuTypes MenuType[]
+
+  createdAt   DateTime @default(now())
+
+  reviews     Review[]
+}
+
+model Review {
+  id           Int      @id @default(autoincrement())
+  rating       Int      
+  comment      String?
+
+  createdAt    DateTime @default(now())
+
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId Int
+
+  // user         User @relation(fields: [userId], references: [id])
+  // userId       Int
+
+  // @@unique([userId, restaurantId])
+}
+
+model MenuType {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+
+  restaurants Restaurant[]
+}
